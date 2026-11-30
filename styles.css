@@ -239,3 +239,24 @@ video {
   padding: 0.5rem 0.75rem;
   background: var(--background);
 }
+
+.page-content > article {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.page-content > article h2,
+.page-content > article h3 {
+  margin-top: 0;
+}
+
+.page-content figure {
+  margin: 1.5rem 0 0;
+}
+
+.page-content figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
