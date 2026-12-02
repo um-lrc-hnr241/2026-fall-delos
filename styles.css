@@ -260,6 +260,39 @@ video {
   margin-top: 0;
 }
 
+.page-content > .member-card {
+  margin: 1rem 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.member-card summary {
+  padding: 1rem 1.25rem;
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.member-card summary::marker {
+  color: var(--accent-text);
+}
+
+.member-card summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.member-card[open] > :not(summary) {
+  margin-right: 1.25rem;
+  margin-left: 1.25rem;
+}
+
+.member-card[open] > :last-child {
+  margin-bottom: 1.25rem;
+}
+
 .page-content figure {
   margin: 1.5rem 0 0;
 }
