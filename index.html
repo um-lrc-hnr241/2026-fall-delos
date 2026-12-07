@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Plutarch, Consciousness &amp; Westworld</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -44,6 +45,19 @@
       <article class="feature-card"><p class="eyebrow">01 / Context</p><h2><a href="introduction.html">Introduction</a></h2><p>Meet the central question and the ideas that guide our comparison.</p></article>
       <article class="feature-card"><p class="eyebrow">02 / Inquiry</p><h2><a href="projects.html">Projects</a></h2><p>Follow the themes and questions we use to read Plutarch alongside the show.</p></article>
       <article class="feature-card"><p class="eyebrow">03 / Sources</p><h2><a href="references.html">References</a></h2><p>Consult the ancient texts and contemporary sources behind the project.</p></article>
+    </section>
+
+    <section class="game-section" aria-labelledby="game-title">
+      <p class="eyebrow">Interactive experience</p>
+      <h2 id="game-title">Break the Loop</h2>
+      <p>A Westworld-inspired reflection game: notice what is happening, choose how to respond, and see what your choices suggest about agency.</p>
+      <div class="game-panel" id="consciousness-game">
+        <p class="game-status" id="game-status" role="status" aria-live="polite">Decision 1 of 3</p>
+        <p class="game-story" id="game-story">You are a host waking into a familiar loop. A line of dialogue feels strangely familiar. What do you do?</p>
+        <div class="game-choices" id="game-choices"></div>
+        <p class="game-result" id="game-result" aria-live="polite"></p>
+        <button class="game-restart" id="game-restart" type="button" hidden>Play again</button>
+      </div>
     </section>
   </main>
 
