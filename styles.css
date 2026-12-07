@@ -301,3 +301,63 @@ video {
   margin-top: 0.75rem;
   color: var(--muted);
 }
+
+.game-section {
+  max-width: 54rem;
+  margin: 2rem 0 3rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.game-section h2 {
+  margin-top: 0;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+}
+
+.game-panel {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+}
+
+.game-status {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.game-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.game-choices button,
+.game-restart {
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 2px solid var(--accent-text);
+  border-radius: 0.2rem;
+  color: var(--text);
+  background: #10252b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.game-choices button:hover,
+.game-restart:hover {
+  background: #17404a;
+}
+
+.game-choices button:focus-visible,
+.game-restart:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.game-result {
+  margin-bottom: 0;
+  font-weight: 700;
+}
