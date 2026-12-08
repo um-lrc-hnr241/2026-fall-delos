@@ -3,8 +3,6 @@
   const initialTheme = savedTheme === "light" ? "light" : "dark";
   document.body.dataset.theme = initialTheme;
 
-  if (document.body.classList.contains("landing-page")) return;
-
   const button = document.createElement("button");
   button.type = "button";
   button.className = "theme-toggle";
