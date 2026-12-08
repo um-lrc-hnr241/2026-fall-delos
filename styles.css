@@ -99,6 +99,14 @@ a:focus-visible {
   border-radius: 2px;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Montserrat", "Arial", sans-serif;
+  font-weight: 700;
+}
+
 h1 {
   max-width: 16ch;
   margin: 0.15em 0 0.35em;
@@ -149,6 +157,23 @@ h2 {
   display: inline-block;
   margin-top: 0.6rem;
   font-weight: 700;
+}
+
+.button-link {
+  display: inline-block;
+  padding: 0.8rem 1.2rem;
+  border: 2px solid var(--accent-text);
+  border-radius: 0.25rem;
+  color: var(--text);
+  background: var(--surface);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.button-link:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
 }
 
 .content-section {
@@ -256,10 +281,9 @@ video {
 }
 
 .project-member-nav ul {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
-  max-width: 14rem;
   margin-top: 1.25rem;
 }
 
@@ -425,10 +449,10 @@ video {
 }
 
 .project-member-nav a {
-  min-height: 12rem;
+  min-height: 4rem;
   justify-content: flex-start;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
+  writing-mode: horizontal-tb;
+  transform: none;
 }
 
 .intro-essay {
@@ -436,6 +460,78 @@ video {
   padding: clamp(1.25rem, 4vw, 3rem);
   border: 1px solid var(--border);
   background: linear-gradient(rgba(8, 11, 13, 0.91), rgba(8, 11, 13, 0.94)), url("images/TeamGeneratedImage.png") center / cover fixed;
+}
+
+.landing-page .theme-toggle {
+  display: none;
+}
+
+.landing-page .hero {
+  animation: site-fade-in 700ms ease both;
+}
+
+body.page-exit {
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+body.page-enter {
+  animation: site-fade-in 500ms ease both;
+}
+
+@keyframes site-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.headquarters-content {
+  max-width: none;
+}
+
+.headquarters-map {
+  position: relative;
+  display: block;
+  min-height: 32rem;
+  margin-top: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.headquarters-map > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.build-levels {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  max-width: 32rem;
+  margin: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.build-levels a {
+  display: block;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.build-levels a:hover,
+.build-levels a:focus-visible {
+  border-color: var(--accent-text);
+  background: var(--surface);
 }
 
 @media (max-width: 40rem) {
