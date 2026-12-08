@@ -444,3 +444,127 @@ video {
     right: 0;
   }
 }
+
+:root {
+  color-scheme: dark;
+}
+
+body[data-theme="light"] {
+  color-scheme: light;
+  --text: #111719;
+  --muted: #41494c;
+  --background: #f4f5f6;
+  --surface: #ffffff;
+  --accent: #087d99;
+  --accent-text: #087d99;
+  --border: #c3c8cb;
+}
+
+body[data-theme="light"] .site-header {
+  background: var(--background);
+}
+
+.theme-toggle {
+  position: fixed;
+  z-index: 20;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--accent-text);
+  border-radius: 0.25rem;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.landing-page .site-header,
+.landing-page .content-section,
+.landing-page .feature-grid,
+.landing-page .game-section,
+.landing-page .site-footer {
+  display: none;
+}
+
+.landing-page main {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+}
+
+.landing-page .hero {
+  display: flex;
+  width: 100%;
+  min-height: 70vh;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 8vw, 8rem);
+  margin: 0;
+  border: 0;
+  background: var(--background);
+}
+
+.landing-copy {
+  order: 0;
+}
+
+.delos-logo {
+  order: 1;
+  width: min(38vw, 24rem);
+  max-height: 24rem;
+  object-fit: contain;
+}
+
+.headquarters-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.8fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.headquarters-map > img {
+  width: 100%;
+  border: 1px solid var(--border);
+}
+
+.build-levels {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.build-levels a {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.build-levels li:first-child a,
+.build-levels li:last-child a {
+  border-color: var(--accent-text);
+}
+
+@media (max-width: 40rem) {
+  .landing-page .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .delos-logo {
+    width: min(70vw, 20rem);
+  }
+
+  .headquarters-map {
+    grid-template-columns: 1fr;
+  }
+}
