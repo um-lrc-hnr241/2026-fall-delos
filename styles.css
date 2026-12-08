@@ -395,3 +395,52 @@ video {
   margin-bottom: 0;
   font-weight: 700;
 }
+
+.site-header nav .nav-dropdown {
+  position: relative;
+}
+
+.site-header nav .nav-dropdown > ul {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 0;
+  display: none;
+  min-width: 13rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.5);
+}
+
+.site-header nav .nav-dropdown:hover > ul,
+.site-header nav .nav-dropdown:focus-within > ul {
+  display: block;
+}
+
+.site-header nav .nav-dropdown > ul a {
+  display: block;
+  padding: 0.35rem 0.5rem;
+  white-space: nowrap;
+}
+
+.project-member-nav a {
+  min-height: 12rem;
+  justify-content: flex-start;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.intro-essay {
+  max-width: none;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid var(--border);
+  background: linear-gradient(rgba(8, 11, 13, 0.91), rgba(8, 11, 13, 0.94)), url("images/TeamGeneratedImage.png") center / cover fixed;
+}
+
+@media (max-width: 40rem) {
+  .site-header nav .nav-dropdown > ul {
+    left: auto;
+    right: 0;
+  }
+}
