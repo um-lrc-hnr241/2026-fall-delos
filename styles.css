@@ -461,7 +461,7 @@ video {
   max-width: none;
   padding: clamp(1.25rem, 4vw, 3rem);
   border: 1px solid var(--border);
-  background: linear-gradient(rgba(8, 11, 13, 0.58), rgba(8, 11, 13, 0.68)), url("images/TeamGeneratedImage.png") center / cover fixed;
+  background: linear-gradient(rgba(8, 11, 13, 0.28), rgba(8, 11, 13, 0.38)), url("images/TeamGeneratedImage.png") center / cover fixed;
 }
 
 body[data-theme="light"] .intro-essay,
