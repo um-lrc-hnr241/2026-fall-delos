@@ -881,3 +881,64 @@ body[data-theme="light"] .site-header {
 .decisions-timeline p {
   margin: 0.5rem 0 0;
 }
+
+.trivia-section {
+  max-width: 54rem;
+  padding: 1rem 0 3rem;
+}
+
+.trivia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+
+.trivia-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.trivia-card h3 {
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.trivia-card ol {
+  padding-left: 1.5rem;
+}
+
+.trivia-card li {
+  padding-left: 0.25rem;
+}
+
+.trivia-back {
+  flex: 1;
+  padding: 1rem;
+  border-left: 4px solid var(--accent);
+  background: var(--background);
+}
+
+.flashcard-toggle {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.65rem 1rem;
+  border: 2px solid var(--accent-text);
+  border-radius: 0.25rem;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.flashcard-toggle:hover {
+  background: var(--accent);
+}
+
+.flashcard-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
