@@ -29,16 +29,9 @@
   .hq-list li{border-bottom:1px solid rgba(255,255,255,.15)}
   .hq-list a{display:block;padding:.8rem 0;color:#f2f2f0;text-transform:uppercase;letter-spacing:.15em;font-size:.85rem;text-decoration:none}
 }
-.theme-music{position:fixed;left:1rem;bottom:1rem;z-index:50}
-.music-toggle,.music-fallback{display:inline-flex;align-items:center;gap:.55rem;padding:.6rem 1rem;background:rgba(20,20,19,.85);color:#f2f2f0;border:1px solid rgba(242,242,240,.45);border-radius:999px;font:600 .8rem/1 "Montserrat","Arial",sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(4px);text-decoration:none}
-.music-toggle:hover,.music-toggle:focus-visible,.music-fallback:hover{border-color:#5fd0ec;color:#5fd0ec}
-.music-toggle:disabled{opacity:.5;cursor:wait}
-.music-icon{font-size:.75rem;width:1em;text-align:center}
-#music-player{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;left:-9999px}
-.music-fallback[hidden],.music-toggle[hidden]{display:none}
-@media (max-width:760px){.music-label{display:none}}
 </style>
   <script src="theme.js" defer></script>
+  <script src="music.js" defer></script>
   <script src="fade.js" defer></script>
 </head>
 <body>
@@ -557,50 +550,6 @@
     </section>
   </main>
 
-  <div class="theme-music">
-    <button type="button" id="music-toggle" class="music-toggle" aria-pressed="false" aria-label="Play Westworld theme" disabled>
-      <span class="music-icon" aria-hidden="true">&#9654;</span><span class="music-label">Play Westworld theme</span>
-    </button>
-    <a id="music-fallback" class="music-fallback" href="https://www.youtube.com/watch?v=3et63xTh2bE" target="_blank" rel="noopener" hidden>Listen to the Westworld theme on YouTube</a>
-    <div id="music-player" aria-hidden="true"></div>
-  </div>
-  <script>
-  (() => {
-    const VIDEO_ID = "3et63xTh2bE"; // "Main Title Theme - Westworld", official WaterTower Music upload
-    const btn = document.getElementById("music-toggle");
-    const icon = btn.querySelector(".music-icon");
-    const label = btn.querySelector(".music-label");
-    const fallback = document.getElementById("music-fallback");
-    let player, playing = false;
-    function show(isPlaying) {
-      playing = isPlaying;
-      btn.setAttribute("aria-pressed", String(isPlaying));
-      icon.innerHTML = isPlaying ? "&#10074;&#10074;" : "&#9654;";
-      label.textContent = isPlaying ? "Pause Westworld theme" : "Play Westworld theme";
-      btn.setAttribute("aria-label", label.textContent);
-    }
-    function fail() { btn.hidden = true; fallback.hidden = false; }
-    window.onYouTubeIframeAPIReady = () => {
-      player = new YT.Player("music-player", {
-        width: "1", height: "1", videoId: VIDEO_ID,
-        playerVars: { autoplay: 1, loop: 1, playlist: VIDEO_ID, controls: 0, playsinline: 1 },
-        events: {
-          onReady: (e) => { btn.disabled = false; e.target.setVolume(45); e.target.playVideo(); },
-          onStateChange: (e) => show(e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING),
-          onError: fail
-        }
-      });
-    };
-    btn.addEventListener("click", () => {
-      if (!player) return;
-      if (playing) { player.pauseVideo(); show(false); } else { player.playVideo(); show(true); }
-    });
-    const tag = document.createElement("script");
-    tag.src = "https://www.youtube.com/iframe_api";
-    tag.onerror = fail;
-    document.head.appendChild(tag);
-  })();
-  </script>
   <footer class="site-footer"><p>Team Delos · A student inquiry into Plutarch, consciousness, and <cite>Westworld</cite>.</p></footer>
 </body>
 </html>
