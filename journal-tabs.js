@@ -10,10 +10,8 @@
     details.className = "member-card journal-card";
     const summary = document.createElement("summary");
     summary.textContent = heading.textContent;
-    article.insertBefore(details, heading);
     details.appendChild(summary);
-    while (summary.nextSibling) details.appendChild(summary.nextSibling);
-    article.remove();
-    section.appendChild(details);
+    while (heading.nextSibling) details.appendChild(heading.nextSibling);
+    article.replaceWith(details);
   });
 })();
