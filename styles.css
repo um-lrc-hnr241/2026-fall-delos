@@ -464,10 +464,6 @@ video {
   background: linear-gradient(rgba(8, 11, 13, 0.91), rgba(8, 11, 13, 0.94)), url("images/TeamGeneratedImage.png") center / cover fixed;
 }
 
-.landing-page .theme-toggle {
-  display: none;
-}
-
 .landing-page .hero {
   animation: site-fade-in 700ms ease both;
 }
