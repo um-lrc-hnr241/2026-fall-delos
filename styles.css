@@ -461,7 +461,12 @@ video {
   max-width: none;
   padding: clamp(1.25rem, 4vw, 3rem);
   border: 1px solid var(--border);
-  background: linear-gradient(rgba(8, 11, 13, 0.91), rgba(8, 11, 13, 0.94)), url("images/TeamGeneratedImage.png") center / cover fixed;
+  background: linear-gradient(rgba(8, 11, 13, 0.58), rgba(8, 11, 13, 0.68)), url("images/TeamGeneratedImage.png") center / cover fixed;
+}
+
+body[data-theme="light"] .intro-essay,
+body[data-theme="light"] .intro-essay * {
+  color: #ffffff;
 }
 
 .landing-page .hero {
@@ -822,4 +827,12 @@ body[data-theme="light"] .site-header {
   .map-level text {
     font-size: 20px;
   }
+}
+
+.bio-portrait {
+  display: block;
+  width: min(100%, 18rem);
+  max-height: 20rem;
+  object-fit: cover;
+  border: 1px solid var(--border);
 }
