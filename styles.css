@@ -7,7 +7,7 @@
   --background: #080b0d;
   --surface: #111719;
   --accent: #169EC0;
-  --accent-text: #58d8f4;
+  --accent-text: #D32F2F;
   --border: #3a4549;
   --max-width: 72rem;
 }
@@ -555,7 +555,7 @@ body[data-theme="light"] {
   --background: #f4f5f6;
   --surface: #ffffff;
   --accent: #087d99;
-  --accent-text: #087d99;
+  --accent-text: #b71c1c;
   --border: #c3c8cb;
 }
 
