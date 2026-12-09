@@ -587,7 +587,8 @@ body[data-theme="light"] .site-header {
 .landing-page .content-section,
 .landing-page .feature-grid,
 .landing-page .game-section,
-.landing-page .site-footer {
+.landing-page .site-footer,
+.landing-page .theme-toggle {
   display: none;
 }
 
