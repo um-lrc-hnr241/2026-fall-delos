@@ -942,3 +942,31 @@ body[data-theme="light"] .site-header {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+
+.page-content[aria-label="Build project sections"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.page-content[aria-label="Build project sections"] > h2,
+.page-content[aria-label="Build project sections"] > p {
+  grid-column: 1 / -1;
+}
+
+.page-content[aria-label="Build project sections"] > .member-card {
+  min-width: 0;
+  margin: 0;
+}
+
+@media (max-width: 48rem) {
+  .page-content[aria-label="Build project sections"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 32rem) {
+  .page-content[aria-label="Build project sections"] {
+    grid-template-columns: 1fr;
+  }
+}
